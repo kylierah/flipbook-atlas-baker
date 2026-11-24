@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flipbook Atlas Baker — TA Pre-Processing Workbench</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">TA TOOL</span>
+        <h1>flipbook-atlas-baker</h1>
+      </div>
+      <div id="diagnostics-bar" class="diagnostics">
+        Drop an .mp4 video or image sequence to start baking.
+      </div>
+    </header>
+
+    <main class="workbench">
+      <!-- Left Control Panel -->
+      <aside class="panel controls">
+        <section class="control-group">
+          <h2>1. Source Input</h2>
+          <div id="dropzone" class="dropzone">
+            <p><strong>Drop .MP4 / .WebM</strong> or multiple <strong>.PNG</strong> frames</p>
+            <span>or click to browse</span>
+            <input type="file" id="file-input" accept="video/*,image/png,image/jpeg,image/webp" multiple hidden />
+          </div>
+          <p id="source-info" class="meta-text">No file loaded</p>
+        </section>
+
+        <section class="control-group">
+          <h2>2. Integer Grid & Safe Padding</h2>
+          <div class="grid-2">
+            <label>
+              Canvas (POT)
+              <select id="canvas-size">
+                <option value="512">512 × 512</option>
+                <option value="1024" selected>1024 × 1024</option>
+                <option value="2048">2048 × 2048</option>
+                <option value="4096">4096 × 4096</option>
+              </select>
+            </label>
+            <label>
+              Safe Padding (px)
+              <input type="number" id="padding" value="2" min="0" max="32" />
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <label>
+              Columns (X)
+              <input type="number" id="cols" value="8" min="1" max="16" />
+            </label>
+            <label>
+              Rows (Y)
+              <input type="number" id="rows" value="8" min="1" max="16" />
+            </label>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="edge-dilate" checked />
+            <span>Enable Edge Dilate (Prevent Mipmap Bleeding)</span>
+          </label>
+        </section>
+
+        <section class="control-group">
+          <h2>3. Real-Time Luma-to-Alpha</h2>
+          <label class="checkbox-row">
+            <input type="checkbox" id="enable-luma" checked />
+            <span>Extract Alpha from Black Background</span>
+          </label>
+          <label>
+            Black Threshold: <span id="val-threshold">0.03</span>
+            <input type="range" id="luma-threshold" min="0" max="0.3" step="0.005" value="0.03" />
+          </label>
+          <label>
+            Edge Softness: <span id="val-softness">0.18</span>
+            <input type="range" id="luma-softness" min="0.01" max="0.6" step="0.01" value="0.18" />
+          </label>
+        </section>
+
+        <section class="control-group actions">
+          <button id="btn-bake" class="btn primary" disabled>Re-Extract</button>
+          <button id="btn-download" class="btn secondary" disabled>Download .PNG</button>
+        </section>
+      </aside>
+
+      <!-- Center: Baked Atlas Sheet -->
+      <section class="viewport">
+        <div class="viewport-toolbar">
+          <span id="grid-math-badge" class="pill">Cell: 128×128px | Frame: 124×124px</span>
+          <label class="checkbox-row compact">
+            <input type="checkbox" id="show-grid-overlay" checked />
+            <span>Safe Grid Overlay</span>
+          </label>
+        </div>
+
+        <div class="canvas-stage checkerboard">
+          <canvas id="atlas-canvas" width="1024" height="1024"></canvas>
+          <canvas id="overlay-canvas" width="1024" height="1024"></canvas>
+        </div>
+      </section>
+
+      <!-- Right: WebGL2 Real-Time SubUV Preview -->
+      <aside class="panel preview-panel">
+        <div class="control-group">
+          <h2>WebGL2 SubUV Preview</h2>
+          <div id="preview-stage" class="preview-stage checkerboard">
+            <canvas id="subuv-canvas" width="320" height="320"></canvas>
+          </div>
+
+          <div class="grid-2">
+            <button id="btn-play-pause" class="btn secondary">Pause</button>
+            <select id="preview-fps">
+              <option value="12">12 FPS</option>
+              <option value="24" selected>24 FPS</option>
+              <option value="30">30 FPS</option>
+              <option value="60">60 FPS</option>
+            </select>
+          </div>
+
+          <label>
+            Preview Backdrop (Edge Check)
+            <select id="preview-bg">
+              <option value="checkerboard" selected>Checkerboard (Alpha)</option>
+              <option value="dark">Pitch Black (#090a0d)</option>
+              <option value="light">Bright Sky (#cbd5e1)</option>
+            </select>
+          </label>
+        </div>
+      </aside>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
