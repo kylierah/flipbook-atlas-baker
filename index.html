@@ -20,7 +20,18 @@
     <main class="workbench">
       <!-- Left Control Panel -->
       <aside class="panel controls">
-        <section class="control-group">
+        <!-- Mode Switcher Tabs -->
+        <div class="grid-2" style="margin-bottom: 12px; gap: 6px;">
+          <button type="button" id="tab-standard" class="btn primary" style="padding: 7px 8px; font-size: 12px;">
+            Standard RGBA
+          </button>
+          <button type="button" id="tab-packer" class="btn secondary" style="padding: 7px 8px; font-size: 12px;">
+            Channel Packer
+          </button>
+        </div>
+
+        <!-- Mode A: Standard RGBA Source Input -->
+        <section id="panel-standard-source" class="control-group">
           <h2>1. Source Input</h2>
           <div id="dropzone" class="dropzone">
             <p><strong>Drop .MP4 / .WebM</strong> or multiple <strong>.PNG</strong> frames</p>
@@ -28,6 +39,67 @@
             <input type="file" id="file-input" accept="video/*,image/png,image/jpeg,image/webp" multiple hidden />
           </div>
           <p id="source-info" class="meta-text">No file loaded</p>
+
+          <button type="button" id="btn-auto-trim" class="btn secondary" style="width: 100%; margin-top: 8px;" disabled>
+            Auto-Trim Empty Frames
+          </button>
+
+          <div class="grid-2" style="margin-top: 8px;">
+            <label>
+              Start (%)
+              <input type="number" id="trim-start" min="0" max="95" step="1" value="0" />
+            </label>
+            <label>
+              End (%)
+              <input type="number" id="trim-end" min="5" max="100" step="1" value="100" />
+            </label>
+          </div>
+        </section>
+
+        <!-- Mode B: 4-Channel (R/G/B/A) Packer Source Input -->
+        <section id="panel-packer-source" class="control-group" style="display: none;">
+          <h2>1. Channel Sources (R / G / B / A)</h2>
+          <p class="meta-text" style="margin-bottom: 8px;">
+            Assign up to 4 grayscale videos or sequences into each RGBA channel.
+          </p>
+
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <div class="pack-slot" data-ch="r" style="border: 1px dashed #ef4444; border-radius: 6px; padding: 8px; cursor: pointer; background: rgba(239,68,68,0.06);">
+              <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px;">
+                <strong style="color: #f87171;">[R] Red Channel</strong>
+                <button type="button" class="btn-clear-ch" data-ch="r" style="background: none; border: none; color: #94a3b8; cursor: pointer; font-size: 11px;">Clear</button>
+              </div>
+              <div id="pack-info-r" class="meta-text" style="margin-top: 2px;">Drop or click to assign</div>
+              <input type="file" id="pack-input-r" accept="video/*,image/png,image/jpeg,image/webp" multiple hidden />
+            </div>
+
+            <div class="pack-slot" data-ch="g" style="border: 1px dashed #22c55e; border-radius: 6px; padding: 8px; cursor: pointer; background: rgba(34,197,94,0.06);">
+              <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px;">
+                <strong style="color: #4ade80;">[G] Green Channel</strong>
+                <button type="button" class="btn-clear-ch" data-ch="g" style="background: none; border: none; color: #94a3b8; cursor: pointer; font-size: 11px;">Clear</button>
+              </div>
+              <div id="pack-info-g" class="meta-text" style="margin-top: 2px;">Drop or click to assign</div>
+              <input type="file" id="pack-input-g" accept="video/*,image/png,image/jpeg,image/webp" multiple hidden />
+            </div>
+
+            <div class="pack-slot" data-ch="b" style="border: 1px dashed #3b82f6; border-radius: 6px; padding: 8px; cursor: pointer; background: rgba(59,130,246,0.06);">
+              <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px;">
+                <strong style="color: #60a5fa;">[B] Blue Channel</strong>
+                <button type="button" class="btn-clear-ch" data-ch="b" style="background: none; border: none; color: #94a3b8; cursor: pointer; font-size: 11px;">Clear</button>
+              </div>
+              <div id="pack-info-b" class="meta-text" style="margin-top: 2px;">Drop or click to assign</div>
+              <input type="file" id="pack-input-b" accept="video/*,image/png,image/jpeg,image/webp" multiple hidden />
+            </div>
+
+            <div class="pack-slot" data-ch="a" style="border: 1px dashed #cbd5e1; border-radius: 6px; padding: 8px; cursor: pointer; background: rgba(203,213,225,0.06);">
+              <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px;">
+                <strong style="color: #e2e8f0;">[A] Alpha Channel</strong>
+                <button type="button" class="btn-clear-ch" data-ch="a" style="background: none; border: none; color: #94a3b8; cursor: pointer; font-size: 11px;">Clear</button>
+              </div>
+              <div id="pack-info-a" class="meta-text" style="margin-top: 2px;">Empty (Defaults to 1.0 Opaque)</div>
+              <input type="file" id="pack-input-a" accept="video/*,image/png,image/jpeg,image/webp" multiple hidden />
+            </div>
+          </div>
         </section>
 
         <section class="control-group">
@@ -65,7 +137,7 @@
           </label>
         </section>
 
-        <section class="control-group">
+        <section id="panel-luma-section" class="control-group">
           <h2>3. Real-Time Luma-to-Alpha</h2>
           <label class="checkbox-row">
             <input type="checkbox" id="enable-luma" checked />
@@ -81,9 +153,14 @@
           </label>
         </section>
 
-        <section class="control-group actions">
-          <button id="btn-bake" class="btn primary" disabled>Re-Extract</button>
-          <button id="btn-download" class="btn secondary" disabled>Download .PNG</button>
+        <section class="control-group actions" style="display: flex; flex-direction: column; gap: 8px;">
+          <div class="grid-2">
+            <button id="btn-bake" class="btn primary" disabled>Re-Extract</button>
+            <button id="btn-download" class="btn secondary" disabled>Download .PNG</button>
+          </div>
+          <button id="btn-export-json" class="btn secondary" style="width: 100%;" disabled>
+            Export .JSON Metadata
+          </button>
         </section>
       </aside>
 
@@ -91,10 +168,23 @@
       <section class="viewport">
         <div class="viewport-toolbar">
           <span id="grid-math-badge" class="pill">Cell: 128×128px | Frame: 124×124px</span>
-          <label class="checkbox-row compact">
-            <input type="checkbox" id="show-grid-overlay" checked />
-            <span>Safe Grid Overlay</span>
-          </label>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <label style="display: flex; align-items: center; gap: 6px; margin: 0; font-size: 12px;">
+              <span>Channel:</span>
+              <select id="channel-view" style="width: auto; padding: 3px 8px;">
+                <option value="rgba" selected>RGBA (Composite)</option>
+                <option value="rgb">RGB (Check Edge Dilate)</option>
+                <option value="alpha">Alpha (Mask)</option>
+                <option value="r">Red (R)</option>
+                <option value="g">Green (G)</option>
+                <option value="b">Blue (B)</option>
+              </select>
+            </label>
+            <label class="checkbox-row compact">
+              <input type="checkbox" id="show-grid-overlay" checked />
+              <span>Safe Grid Overlay</span>
+            </label>
+          </div>
         </div>
 
         <div class="canvas-stage checkerboard">
