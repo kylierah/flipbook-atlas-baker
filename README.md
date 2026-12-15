@@ -1,6 +1,7 @@
 # Flipbook Atlas Baker
 
-**리얼타임 VFX 아티스트(Real-time VFX Artists)를 위한 무설치 브라우저 기반 WebGL2 SubUV 스프라이트 시트 생성기 및 4채널(`R/G/B/A`) 텍스처 패커**
+**영상·시퀀스 4개를 넣으면 `R/G/B/A` SubUV 아틀라스를 굽고 실시간 루프까지 미리 돌려보는 웹 기반 VFX 유틸리티**
+> 게임 엔진에 임포트하기 전 단계에서 반복적인 수동 왕복(Round-tripping) 없이 루프와 채널 합성을 사전 검증하고, 즉시 유니티·언리얼 프로토타입 씬에 투입할 수 있는 레디메이드(Engine-ready) 아틀라스를 생성합니다.
 
 * **라이브 데모:** [https://flipbook-atlas-baker.vercel.app/](https://flipbook-atlas-baker.vercel.app/)
 * **저장소(Repository):** `https://github.com/kylierah/flipbook-atlas-baker`
@@ -35,7 +36,7 @@
 | **정적 채널 패커** | KatTools, XO3D Labs, SQLPY | 정지 이미지 4장을 `R/G/B/A` 한 장으로 병합 | **영상 추출 및 애니메이션 재생 불가:** 정적 3D PBR(ORM) 맵 전용이라 플립북 프리뷰 부재 |
 | **스튜디오 노드 툴 / CLI 스크립트** | Houdini COPs, Substance Designer, Python CLI | 플립북 슬라이싱과 채널 패킹 모두 자동화 | **전용 워크플로우 부재:** 범용 노드 툴(Houdini COPs)이나 CLI 스크립트는 매번 채널 매핑 네트워크를 직접 구성해야 하며, 패킹 직후 실시간 SubUV 루프를 즉시 확인할 수 있는 전용 뷰어를 제공하지 않습니다. |
 
-**Flipbook Atlas Baker의 해결책:**
+**Flipbook Atlas Baker**는
 별도의 설치나 서버 업로드 지연 없이 웹 브라우저만으로 **① 영상/시퀀스 프레임 추출 → ② 루미넌스 기반 알파(배경 제거) 처리 → ③ 4채널 `R/G/B/A` 패킹 → ④ 실시간 WebGL2 SubUV 재생 검증**을 단일 환경에 통합했습니다.
 
 ---
@@ -49,7 +50,7 @@ Vanilla JavaScript(ES Modules), WebGL2, Vite를 기반으로 모듈형으로 설
 * **실시간 WebGL2 SubUV 플레이어:** 커스텀 GLSL 프래그먼트 셰이더를 통해 내보내기(Export) 전 단계에서 플립북 루프 속도, 그리드 정렬 상태, 개별 `R/G/B/A` 채널 분리 뷰를 60fps로 즉시 확인합니다.
 * **엔진 호환 에셋 출력:** 패킹된 `.png` 아틀라스 파일과 함께 Unity, Unreal Engine 및 커스텀 WebGL 셰이더에 바로 입력할 수 있는 그리드 메타데이터(`Cols`, `Rows`, `Total Frames`, `FPS`)를 제공합니다.
 
-![Channel Packing & SubUV Inspector](./assets/channel-inspector.png)
+<img width="2240" height="1260" alt="WEBGL2 SUBUV PREVIEW" src="https://github.com/user-attachments/assets/dad42cfe-8bd5-4187-b682-1de3d2242e58" />
 *▲ 패킹된 RGBA 아틀라스 그리드와 WebGL2 셰이더 기반 개별 채널(R/G/B/A) 분리 프리뷰 화면*
 
 ---
