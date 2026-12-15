@@ -2,7 +2,7 @@
 
 **리얼타임 VFX 아티스트(Real-time VFX Artists)를 위한 무설치 브라우저 기반 WebGL2 SubUV 스프라이트 시트 생성기 및 4채널(`R/G/B/A`) 텍스처 패커**
 
-* **라이브 데모:** `[https://flipbook-atlas-baker.vercel.app/]`
+* **라이브 데모:** [https://flipbook-atlas-baker.vercel.app/](https://flipbook-atlas-baker.vercel.app/)
 * **저장소(Repository):** `https://github.com/kylierah/flipbook-atlas-baker`
 
 ![Flipbook Atlas Baker Demo](./assets/demo.gif)
