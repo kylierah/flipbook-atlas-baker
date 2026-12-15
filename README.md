@@ -6,7 +6,7 @@
 * **라이브 데모:** [https://flipbook-atlas-baker.vercel.app/](https://flipbook-atlas-baker.vercel.app/)
 * **저장소(Repository):** `https://github.com/kylierah/flipbook-atlas-baker`
 
-![Flipbook Atlas Baker Demo](./assets/demo.gif)
+<img width="1280" height="720" alt="atlas-baker" src="https://github.com/user-attachments/assets/6b734d60-11ad-403c-a918-cd4d07842d40" />
 *▲ 브라우저 탭 하나에서 영상 프레임 추출, 배경 제거, 4채널 RGBA 패킹, 실시간 WebGL2 SubUV 프리뷰까지 한 번에 처리하는 워크플로우*
 
 ---
@@ -20,7 +20,8 @@
 ### 테스트 데이터셋 (AI-Generated Test VFX Passes)
 
 <img width="1540" height="600" alt="AIgen Sources" src="https://github.com/user-attachments/assets/1224613b-8852-4439-a391-64a9141bf540" />
-*▲ 데모에 사용된 원본 VFX 모션 클립 6종 (Omni 1.2 및 Veo 3.1 생성 — 상단: 충격파 링, 스모크 마스크, 방사형 코어 등 흑백 패스 / 하단: 플레어 및 폭발 클립 — 루미넌스-알파 변환 및 채널 패킹 검증용)*
+*▲ 데모에 사용된 원본 VFX 모션 클립 6종 (Omni 1.2 및 Veo 3.1 생성 — 상단: 충격파 링, 스모크 마스크, 방사형 코어 등 흑백 패스 /<br>
+하단: 플레어 및 폭발 클립 — 루미넌스-알파 변환 및 채널 패킹 검증용)*
 
 ---
 
